@@ -19,6 +19,7 @@ fungsi.
 | REQUIRE | Menyatakan persyaratan |
 | PARAMETER | Menentukan nama parameter |
 | TYPE | Menentukan tipe data |
+| OPERATOR | Menentukan operator yang harus digunakan fungsi |
 | RETURN | Menentukan tipe nilai kembali |
 | END | Mengakhiri aturan pemeriksaan |
 
@@ -69,12 +70,13 @@ Tipe return yang didukung:
 - float
 
 ## 7. Contoh Sintaks DSL
-### Aturan calculate_tax
 
-CHECK FUNCTION calculate_tax
-    PARAMETERS COUNT 1
-    REQUIRE PARAMETER tax_rate TYPE float
-    REQUIRE RETURN TYPE float
+### Aturan calculate_area
+
+CHECK FUNCTION calculate_area
+    PARAMETERS COUNT 2
+    REQUIRE OPERATOR *
+    REQUIRE RETURN
 END
 
 ### Aturan add_item
@@ -84,28 +86,41 @@ CHECK FUNCTION add_item
     REQUIRE PARAMETER quantity TYPE int
 END
 
+### Aturan calculate_tax
+
+CHECK FUNCTION calculate_tax
+    PARAMETERS COUNT 1
+    REQUIRE PARAMETER tax_rate TYPE float
+    REQUIRE RETURN TYPE float
+END
+
 ## 8. Aturan Grammar dalam Bentuk EBNF
-program         = function_rule, { function_rule } ;
+program = function_rule, { function_rule } ;
 
-function_rule   = "CHECK", "FUNCTION", identifier, newline,
-                  { rule_statement },
-                  "END" ;
+function_rule = "CHECK", "FUNCTION", identifier,
+                requirement, { requirement }, "END" ;
 
-rule_statement  = parameter_count
-                | parameter_type
-                | return_type ;
+requirement = parameter_count
+            | parameter_type
+            | operator_rule
+            | return_rule
+            | return_type ;
 
-parameter_count = "PARAMETERS", "COUNT", integer, newline ;
+parameter_count = "PARAMETERS", "COUNT", integer ;
 
-parameter_type  = "REQUIRE", "PARAMETER", identifier,
-                  "TYPE", data_type, newline ;
+parameter_type = "REQUIRE", "PARAMETER", identifier,
+                 "TYPE", data_type ;
 
-return_type     = "REQUIRE", "RETURN", "TYPE", data_type, newline ;
+operator_rule = "REQUIRE", "OPERATOR", operator ;
 
-data_type       = "int" | "float" ;
+return_rule = "REQUIRE", "RETURN" ;
 
-identifier      = letter, { letter | digit | "_" } ;
+return_type = "REQUIRE", "RETURN", "TYPE", data_type ;
 
-integer         = digit, { digit } ;
+data_type = "int" | "float" ;
 
+operator = "*" | "+" | "-" | "/" ;
 
+identifier = letter, { letter | digit | "_" } ;
+
+integer = digit, { digit } ;
