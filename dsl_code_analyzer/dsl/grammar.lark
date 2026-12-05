@@ -1,8 +1,6 @@
 start: check_statement+
 
-check_statement: "CHECK" "FUNCTION" NAME
-                 requirement+
-                 "END"
+check_statement: "CHECK" "FUNCTION" NAME requirement+ "END"
 
 ?requirement: parameter_count
             | parameter_type
