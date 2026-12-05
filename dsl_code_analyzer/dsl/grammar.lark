@@ -1,0 +1,30 @@
+start: check_statement+
+
+check_statement: "CHECK" "FUNCTION" NAME requirement+ "END"
+
+?requirement: parameter_count
+            | parameter_type
+            | operator_rule
+            | return_rule
+            | return_type
+
+parameter_count: "PARAMETERS" "COUNT" NUMBER
+
+parameter_type: "REQUIRE" "PARAMETER" NAME "TYPE" DATA_TYPE
+
+operator_rule: "REQUIRE" "OPERATOR" OPERATOR
+
+return_rule: "REQUIRE" "RETURN"
+
+return_type: "REQUIRE" "RETURN" "TYPE" DATA_TYPE
+
+DATA_TYPE: "int" | "float"
+
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+
+NUMBER: /[0-9]+/
+
+OPERATOR: "*" | "+" | "-" | "/"
+
+%import common.WS
+%ignore WS
