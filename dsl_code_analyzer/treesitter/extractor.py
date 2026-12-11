@@ -132,6 +132,10 @@ def get_function_info(function_node):
     parameters = get_parameters(function_node)
     name_node = function_node.child_by_field_name("name")
 
+    # self tidak dihitung sebagai parameter method
+    if parameters and parameters[0]["name"] == "self":
+        parameters = parameters[1:]
+
     return {
         "name": name_node.text.decode("utf-8"),
         "line": function_node.start_point[0] + 1,
