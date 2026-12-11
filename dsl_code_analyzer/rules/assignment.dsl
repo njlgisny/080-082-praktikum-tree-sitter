@@ -1,16 +1,34 @@
-CHECK FUNCTION calculate_area
-    PARAMETERS COUNT 2
-    REQUIRE OPERATOR *
-    REQUIRE RETURN
-END
 
-CHECK FUNCTION add_item
+CHECK FUNCTION Order.add_item
     PARAMETERS COUNT 2
     REQUIRE PARAMETER quantity TYPE int
 END
 
-CHECK FUNCTION calculate_tax
+CHECK FUNCTION Order.calculate_tax
     PARAMETERS COUNT 1
     REQUIRE PARAMETER tax_rate TYPE float
     REQUIRE RETURN TYPE float
+END
+
+CHECK FUNCTION Order.apply_discount
+    PARAMETERS COUNT 1
+    REQUIRE PARAMETER percentage TYPE float
+    REQUIRE RETURN TYPE float
+END
+
+CHECK FUNCTION OrderService.process_order
+    PARAMETERS COUNT 2
+    REQUIRE PARAMETER discount TYPE float
+END
+
+CHECK FUNCTION calculate_bulk_price
+    PARAMETERS COUNT 2
+    REQUIRE PARAMETER discount TYPE float
+    REQUIRE RETURN TYPE float
+END
+
+CHECK FUNCTION OrderService.process_order
+    PARAMETERS COUNT 2
+    REQUIRE PARAMETER discount TYPE float
+    REQUIRE CALL calculate_tax ARGUMENT TYPE float
 END

@@ -1,3 +1,6 @@
-{'function': 'calculate_area', 'status': 'FAIL', 'details': ['Function tidak ditemukan']}
-{'function': 'add_item', 'status': 'FAIL', 'details': ['Function tidak ditemukan']}
-{'function': 'calculate_tax', 'status': 'FAIL', 'details': ['Function tidak ditemukan']}
+{'function': 'Order.add_item', 'status': 'PASS', 'details': ['Jumlah parameter sesuai', 'Tipe parameter quantity sesuai']}
+{'function': 'Order.calculate_tax', 'status': 'PASS', 'details': ['Jumlah parameter sesuai', 'Tipe parameter tax_rate sesuai', 'Return ditemukan', 'Tipe return sesuai']}
+{'function': 'Order.apply_discount', 'status': 'PASS', 'details': ['Jumlah parameter sesuai', 'Tipe parameter percentage sesuai', 'Return ditemukan', 'Tipe return sesuai']}
+{'function': 'OrderService.process_order', 'status': 'PASS', 'details': ['Jumlah parameter sesuai', 'Tipe parameter discount sesuai']}
+{'function': 'calculate_bulk_price', 'status': 'PASS', 'details': ['Jumlah parameter sesuai', 'Tipe parameter discount sesuai', 'Return ditemukan', 'Tipe return sesuai']}
+{'function': 'OrderService.process_order', 'status': 'FAIL', 'details': ['Jumlah parameter sesuai', 'Tipe parameter discount sesuai', 'Argumen 1 pada calculate_tax tidak sesuai: expected float, found int']}

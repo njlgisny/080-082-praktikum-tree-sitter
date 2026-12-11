@@ -49,7 +49,7 @@ class OrderService:
         else:
             final_price = order.total
 
-        tax = order.calculate_tax("0.11")
+        tax = order.calculate_tax(0.11)
 
         return final_price + tax
 
