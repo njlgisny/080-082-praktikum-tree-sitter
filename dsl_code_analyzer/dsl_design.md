@@ -94,7 +94,9 @@ CHECK FUNCTION calculate_tax
     REQUIRE RETURN TYPE float
 END
 
+
 ## 8. Aturan Grammar dalam Bentuk EBNF
+
 program = function_rule, { function_rule } ;
 
 function_rule = "CHECK", "FUNCTION", identifier,
@@ -121,6 +123,13 @@ data_type = "int" | "float" ;
 
 operator = "*" | "+" | "-" | "/" ;
 
-identifier = letter, { letter | digit | "_" } ;
+identifier = letter_or_underscore,
+             { letter | digit | "_" } ;
 
 integer = digit, { digit } ;
+
+letter_or_underscore = letter | "_" ;
+
+letter = "A" | ... | "Z" | "a" | ... | "z" ;
+
+digit = "0" | "1" | ... | "9" ;
